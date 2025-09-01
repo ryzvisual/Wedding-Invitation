@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Undangan Pernikahan — {Nama A & Nama B}</title>
+  <meta name="description" content="Undangan pernikahan {Nama A} & {Nama B}. Mohon doa restu dan kehadiran." />
+  <meta property="og:title" content="Undangan Pernikahan — {Nama A & Nama B}" />
+  <meta property="og:description" content="Undangan pernikahan {Nama A} & {Nama B}." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=Undangan+{Nama}+{Nama}" />
+  <meta name="theme-color" content="#a67c52" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #fffaf6;
+      --ink: #1b1b1b;
+      --acc: #a67c52;    /* gold-brown */
+      --acc2:#5d7d7f;    /* muted teal */
+      --card:#ffffffcc;  /* translucent white */
+    }
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+    .container{max-width:1000px;margin:0 auto;padding:0 20px}
+    header.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0004,transparent 50%,#0004),url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;filter:grayscale(10%);}
+    .hero .inner{position:relative;z-index:2;color:#fff;padding:40px}
+    .badge{display:inline-block;background:rgba(255,255,255,.15);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+    .names{font-family:'Playfair Display',serif;font-size: clamp(36px,7vw,80px);line-height:1.1;margin:14px 0 6px}
+    .and{font-size: .8em;opacity:.9}
+    .date{font-size: clamp(14px,2.6vw,18px);opacity:.9}
+    .card{background:var(--card);border:1px solid rgba(0,0,0,.08);border-radius:24px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+    nav.sticky{position:sticky;top:0;z-index:10;background:rgba(255,250,246,.8);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,0,0,.08)}
+    nav .navwrap{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+    nav a{color:var(--ink);text-decoration:none;padding:12px 10px;border-radius:10px;font-weight:600}
+    nav a:hover{background:#00000008}
+    section{padding:76px 0}
+    h2{font-family:'Playfair Display',serif;font-size: clamp(24px,4.2vw,40px);margin:0 0 18px;color:#2a2a2a}
+    p{line-height:1.7}
+    .grid{display:grid;gap:20px}
+    @media(min-width:800px){.grid.two{grid-template-columns:1fr 1fr}}
+    .btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px;font-weight:700;border:0;cursor:pointer}
+    .btn.alt{background:var(--acc2)}
+    .muted{opacity:.8}
+    .center{text-align:center}
+    .countdown{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .countdown .box{min-width:84px}
+    .box{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:16px;padding:14px}
+    .label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+    .big{font-size:34px;font-weight:800}
+    .quote{font-style:italic;border-left:3px solid var(--acc);padding-left:14px}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+    .gallery img{width:100%;height:220px;object-fit:cover;border-radius:14px}
+    .footer{padding:30px 0;border-top:1px solid rgba(0,0,0,.08);font-size:14px}
+    .audio-ctrl{position:fixed;right:16px;bottom:16px;background:#ffffffd9;border:1px solid rgba(0,0,0,.12);padding:10px 14px;border-radius:999px;display:flex;gap:8px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+    .rsvp-embed{width:100%;height:540px;border:0;border-radius:16px}
+    .map-embed{width:100%;height:360px;border:0;border-radius:16px}
+    .guest-name{font-weight:700}
+  </style>
+</head>
+<body>
+  <header id="home" class="hero">
+    <div class="inner container">
+      <span class="badge">Undangan Pernikahan</span>
+      <h1 class="names">{Nama A} <span class="and">&</span> {Nama B}</h1>
+      <p class="date">Minggu, 12 Oktober 2025 • Gedung <em>{Nama Venue}</em></p>
+      <div class="card center" style="margin-top:20px">
+        <p>Kepada Yth. <span id="guestName" class="guest-name">Bapak/Ibu/Saudara/i</span></p>
+        <p class="muted" style="margin-top:-8px">Kami memohon doa restu dan kehadiran Anda.</p>
+        <div class="countdown" id="countdown" aria-label="Hitung mundur ke hari H" data-date="2025-10-12T09:00:00+07:00">
+          <div class="box"><div class="big" id="dd">0</div><div class="label">Hari</div></div>
+          <div class="box"><div class="big" id="hh">0</div><div class="label">Jam</div></div>
+          <div class="box"><div class="big" id="mm">0</div><div class="label">Menit</div></div>
+          <div class="box"><div class="big" id="ss">0</div><div class="label">Detik</div></div>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <a class="btn" href="#acara">Lihat Detail Acara</a>
+          <a class="btn alt" href="#rsvp">Konfirmasi Kehadiran</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sticky">
+    <div class="navwrap container">
+      <a href="#home">Beranda</a>
+      <a href="#mempelai">Mempelai</a>
+      <a href="#acara">Acara</a>
+      <a href="#lokasi">Lokasi</a>
+      <a href="#gallery">Galeri</a>
+      <a href="#rsvp">RSVP</a>
+      <a href="#hadiah">Hadiah</a>
+    </div>
+  </nav>
+
+  <section id="mempelai">
+    <div class="container grid two">
+      <div class="card">
+        <h2>Mempelai</h2>
+        <p class="quote">“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan untukmu pasangan-pasangan dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.” (QS. Ar-Rum: 21)</p>
+        <p><strong>{Nama Lengkap A}</strong><br><span class="muted">Putra dari Bapak {Ayah A} & Ibu {Ibu A}</span></p>
+        <p><strong>{Nama Lengkap B}</strong><br><span class="muted">Putri dari Bapak {Ayah B} & Ibu {Ibu B}</span></p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1523246191919-17f8177dc87b?q=80&w=1200&auto=format&fit=crop" alt="Foto pasangan" style="width:100%;border-radius:16px;aspect-ratio:4/3;object-fit:cover">
+      </div>
+    </div>
+  </section>
+
+  <section id="acara">
+    <div class="container grid two">
+      <div class="card">
+        <h2>Detail Acara</h2>
+        <p><strong>Akad</strong><br>
+          Minggu, 12 Oktober 2025 • 09.00 WIB – selesai</p>
+        <p><strong>Resepsi</strong><br>
+          Minggu, 12 Oktober 2025 • 11.00 – 14.00 WIB</p>
+        <p><strong>Lokasi</strong><br>
+          Gedung {Nama Venue}, Jl. Contoh Alamat No. 123, Kota</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn" href="#lokasi">Lihat Peta</a>
+          <a class="btn alt" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Undangan+Pernikahan&dates=20251012T020000Z/20251012T050000Z&details=Akad+%260+Resepsi&location=Gedung+{Nama+Venue}">Simpan ke Kalender</a>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Informasi</h2>
+        <ul>
+          <li>Tamu dimohon hadir tepat waktu.</li>
+          <li>Mohon konfirmasi kehadiran melalui formulir RSVP.</li>
+          <li>Dress code: <strong>Formal/Tradisional</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="lokasi">
+    <div class="container">
+      <div class="card">
+        <h2>Lokasi</h2>
+        <p class="muted">Klik peta untuk membuka di Google Maps.</p>
+        <iframe class="map-embed" loading="lazy" allowfullscreen 
+          src="https://www.google.com/maps?q=gedung%20nikah%20jakarta&output=embed"></iframe>
+        <div class="center" style="margin-top:12px">
+          <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=gedung+nikah+jakarta">Buka di Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <div class="card">
+        <h2>Galeri</h2>
+        <div class="gallery">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1200&auto=format&fit=crop" alt="Galeri 1">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop" alt="Galeri 2">
+          <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?q=80&w=1200&auto=format&fit=crop" alt="Galeri 3">
+          <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?q=80&w=1200&auto=format&fit=crop" alt="Galeri 4">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop" alt="Galeri 5">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1200&auto=format&fit=crop" alt="Galeri 6">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rsvp">
+    <div class="container">
+      <div class="card">
+        <h2>Konfirmasi Kehadiran (RSVP)</h2>
+        <p class="muted">Formulir di bawah adalah contoh Google Form yang bisa Anda ganti link-nya.</p>
+        <iframe class="rsvp-embed" src="https://docs.google.com/forms/d/e/1FAIpQLSe-placeholder/viewform?embedded=true">Memuat…</iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="hadiah">
+    <div class="container grid two">
+      <div class="card">
+        <h2>Kirim Hadiah</h2>
+        <p>Bagi yang berkenan memberikan tanda kasih, dapat melalui:</p>
+        <div class="box">
+          <p><strong>Rekening a.n. {Nama A/B}</strong><br>Bank BCA • 1234567890</p>
+          <p class="muted" style="font-size:14px">Mohon konfirmasi setelah transfer melalui WhatsApp.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Kontak</h2>
+        <p>CP: {Nama CP} — <a href="https://wa.me/6281234567890" target="_blank">WhatsApp</a></p>
+        <p>Email: contoh@email.com</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container center">
+      <p>Terima kasih atas doa dan restunya.</p>
+      <p class="muted">© 2025 {Inisial Pasangan}</p>
+    </div>
+  </footer>
+
+  <!-- Kontrol Musik -->
+  <div class="audio-ctrl" role="group" aria-label="Kontrol musik">
+    <button class="btn" id="playBtn" type="button">Putar Musik</button>
+    <audio id="bgm" preload="auto" loop src="https://cdn.pixabay.com/download/audio/2022/10/18/audio_0e1b1b7f86.mp3?filename=wedding-inspiration-123280.mp3"></audio>
+  </div>
+
+  <script>
+    // 1) Hitung Mundur
+    (function(){
+      const el = document.getElementById('countdown');
+      if(!el) return;
+      const target = new Date(el.dataset.date);
+      function pad(n){return n.toString().padStart(2,'0')}
+      function tick(){
+        const now = new Date();
+        let sec = Math.max(0, Math.floor((target - now)/1000));
+        const d = Math.floor(sec/86400); sec -= d*86400;
+        const h = Math.floor(sec/3600); sec -= h*3600;
+        const m = Math.floor(sec/60);  sec -= m*60;
+        const s = sec;
+        document.getElementById('dd').textContent = d;
+        document.getElementById('hh').textContent = pad(h);
+        document.getElementById('mm').textContent = pad(m);
+        document.getElementById('ss').textContent = pad(s);
+      }
+      tick();
+      setInterval(tick,1000);
+    })();
+
+    // 2) Nama Tamu dari URL (?to=Nama Tamu)
+    (function(){
+      const params = new URLSearchParams(location.search);
+      const to = params.get('to');
+      if(to){
+        document.getElementById('guestName').textContent = decodeURIComponent(to);
+        document.title = `Undangan — ${to}`;
+      }
+    })();
+
+    // 3) Kontrol Musik
+    (function(){
+      const btn = document.getElementById('playBtn');
+      const audio = document.getElementById('bgm');
+      let playing = false;
+      btn.addEventListener('click', async()=>{
+        try{
+          if(!playing){ await audio.play(); playing = true; btn.textContent = 'Jeda Musik'; }
+          else{ audio.pause(); playing = false; btn.textContent = 'Putar Musik'; }
+        }catch(e){ console.log(e) }
+      });
+    })();
+  </script>
+</body>
+</html>
